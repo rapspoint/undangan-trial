@@ -1,1 +1,592 @@
+html_content = """<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Zikha & Rizki</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #9b8a7b;
+            --secondary: #d4c8be;
+            --bg: #faf8f5;
+            --text: #4a4a4a;
+            --font-heading: 'Great Vibes', cursive;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Poppins', sans-serif;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+        }
+
+        .names-title {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            color: var(--primary);
+            margin: 1rem 0;
+            line-height: 1;
+        }
+
+        /* Cover Section */
+        #cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://blogger.googleusercontent.com/img/a/AVvXsEi1-FAabcP92101deYtRedjmIyg9_KCRAa1vQRno_dcdjWEoBzmn2-B3JqxicLPLfZuyWkMU3yM0xqpKS1R7j29r7Gn786yLQdlM5EIkBdo-FEicEj-bLN5maeun6SbFZmOxMMePsSzXWPo-lCN0MpEcXSHiL-1Yl8iyCfHhoDojw-RhwSQcUnlkJyWE7W5') center/cover;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+            padding: 20px;
+        }
+
+        #cover.opened {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .guest-info {
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+
+        .guest-name {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+            color: var(--secondary);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #827264;
+        }
+
+        /* Main Content */
+        #main-content {
+            display: none;
+        }
+
+        section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        /* Hero Slideshow */
+        #hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 0;
+        }
+
+        .slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            filter: brightness(0.6);
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        #hero h1 {
+            font-size: 5rem;
+            font-family: var(--font-heading);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        #hero p {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+        }
+
+        /* Couple Section */
+        .couple-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .person {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .person h3 {
+            color: var(--primary);
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .person p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .dan {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            color: var(--primary);
+        }
+
+        /* Event Section */
+        .event-card {
+            background: white;
+            padding: 40px 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary);
+        }
+
+        .event-card h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .event-card p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .date {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 15px 0 !important;
+            color: var(--text);
+        }
+
+        /* Gallery */
+        #gallery {
+            background-color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            max-width: 1000px;
+            margin: 40px auto 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            aspect-ratio: 1/1;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-in-out;
+        }
+
+        .gallery-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Gift Section */
+        .gift-container {
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        .bank-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .bank-card h4 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .account-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 15px 0;
+        }
+
+        .copy-btn {
+            background: #eee;
+            color: #333;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #ddd;
+        }
+
+        /* Floating Audio Button */
+        #audio-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            display: none;
+            border: none;
+        }
+
+        /* Music Spin Animation */
+        .spin {
+            animation: spin 3s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .names-title, #hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element -->
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_959cc282d8.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Audio Control -->
+    <button id="audio-btn" onclick="toggleAudio()">
+        <i class="fas fa-compact-disc spin" id="audio-icon"></i>
+    </button>
+
+    <!-- Cover Overlay -->
+    <div id="cover">
+        <p>The Wedding Of</p>
+        <h1 class="names-title">Zikha & Rizki</h1>
+        <div class="guest-info">
+            <p>Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <div class="guest-name" id="guest-name">Tamu Undangan</div>
+            <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 5px;">Mohon maaf bila ada kesalahan penulisan nama/gelar</p>
+        </div>
+        <button class="btn" onclick="openInvitation()">
+            <i class="fas fa-envelope-open-text"></i> Buka Undangan
+        </button>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <!-- Hero / Slideshow -->
+        <section id="hero">
+            <div class="slideshow">
+                <div class="slide active" style="background-image: url('https://blogger.googleusercontent.com/img/a/AVvXsEi1-FAabcP92101deYtRedjmIyg9_KCRAa1vQRno_dcdjWEoBzmn2-B3JqxicLPLfZuyWkMU3yM0xqpKS1R7j29r7Gn786yLQdlM5EIkBdo-FEicEj-bLN5maeun6SbFZmOxMMePsSzXWPo-lCN0MpEcXSHiL-1Yl8iyCfHhoDojw-RhwSQcUnlkJyWE7W5');"></div>
+                <div class="slide" style="background-image: url('https://blogger.googleusercontent.com/img/a/AVvXsEgDSV6WiU1DrPqOlFNEWWVb10y50_ccFxw0wrhpvjtAMp738SUzIneTKii6GdD2bkBjpZNl8mNKazkosmuqs92sDC4Ik6LRpMowK09uSI1DBZZ1WpWaH47OWK6WGoag-RLHl1G2fu9A3WYagUZin5jW4_xYjosiwSizY5q88qabCsyVFeMFgBOYvczHP7wK');"></div>
+                <div class="slide" style="background-image: url('https://blogger.googleusercontent.com/img/a/AVvXsEgOh7UHuJq7aoJgXxKc80VAOQYIGtes3FgO2X6CmgryT6ztRzx3ZHDhYxVe5UN1lG0fwq4WQftlYt0XwWq3sOTpkSRsJJWFWl6MvLmIxAKtMvwaGaigtsz3wLn-x5xT89sKMShJ8k8G7YCgVl7Ze9bXyl14bFlcUz6Yj_qO7G3Hh5S0o4maqkfTB0k-wmBF');"></div>
+            </div>
+            <p>Our Wedding</p>
+            <h1>Zikha & Rizki</h1>
+            <p>18 September 2026</p>
+        </section>
+
+        <!-- Quotes/Intro -->
+        <section style="background: white;">
+            <p style="font-family: var(--font-serif); font-size: 1.2rem; font-style: italic; color: var(--primary); max-width: 700px; margin: 0 auto; line-height: 1.8;">
+                "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang."
+                <br><br>
+                <strong style="font-family: var(--font-sans); font-size: 0.9rem;">(QS. Ar-Rum: 21)</strong>
+            </p>
+        </section>
+
+        <!-- Couple -->
+        <section id="couple">
+            <div class="couple-container">
+                <div class="person">
+                    <h3>Zikha Alfin Nabila Putri</h3>
+                    <p>Putri dari Bapak Sutrisno & Ibu Maghfiroh</p>
+                    <p>Candi RT 008 RW 001 Beji Andong Boyolali</p>
+                </div>
+                
+                <div class="dan">&</div>
+                
+                <div class="person">
+                    <h3>Rizki Aji Pratama Putra</h3>
+                    <p>Putra dari Bapak Wahyono & Ibu Suratmi</p>
+                    <p>Gejugan RT 006 RW 001 Pelemrejo, Andong, Boyolali</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events -->
+        <section id="events" style="background-color: var(--secondary);">
+            <h2 style="font-size: 2.5rem; margin-bottom: 40px; color: white;">Save The Date</h2>
+            
+            <div class="event-card">
+                <h3>Akad Nikah</h3>
+                <p class="date">Jum'at, 18 September 2026</p>
+            </div>
+
+            <div class="event-card">
+                <h3>Resepsi Pernikahan</h3>
+                <p class="date">Minggu, 20 September 2026</p>
+                <p><strong>Tempat:</strong> Kediaman Mempelai Wanita<br>Candi RT 008 RW 001 Beji Andong Boyolali</p>
+                <br>
+                <a href="https://maps.app.goo.gl/wDudEX2nVBFKDEgw7" target="_blank" class="btn">
+                    <i class="fas fa-map-marker-alt"></i> Buka Google Maps
+                </a>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section id="gallery">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px; color: var(--primary);">Galeri Momen</h2>
+            <p style="color: #666;">Momen kebahagiaan kami</p>
+            
+            <div class="gallery-grid">
+                <!-- Gallery 3 columns layout -->
+                <div class="gallery-item"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEgGWReeP7OD3KAP617m0PMuaSpFlbvF_Y0b7JK7-12ntdBDol9jbHLxfTlaZtwh-qd8IkFBtYW1ayun6g0q_-qLmAjpmFpKpS3z_bF0lLdkU1e5biYLRkT2d2ms_b9M81xkWuuhCl1laYyvmS22n5AzdyJsvHbIehEu0__A5d6iHBBU3fWrp943fYqs1Aqh" alt="Gallery"></div>
+                <div class="gallery-item"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEihhGi2eQHLxrn5UeHfHt7XrB-OuJiZaiVsPNtA1e1eQ_kKU5774TqNXW-X7IWe8woR50PR_t8D2vd-aVJm98y4yJUzRbwhQLbFim6SnnfBU2pDJ2cVN-O0GmLvhAxlVNF6F6ABpQT9s7kfQldrTX7kSjLEFek5SFe9S54n0HxbFODZOy9F1FS31gtf4iqN" alt="Gallery"></div>
+                <div class="gallery-item"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEgUgyDANj0fqAfZFVSbi6kBaDimTXBDSGHg4OZaf9tLVSYLgW01vm5JJxZieARuGeF76dbuQERQd31NCbCF7d9yxuOnKoYPTa6txRHn5mWTa46wWLBxTn7H6qT-YiWtAIylUqJ8RlNMuJBB6SOyuFYrnjIa5Sh5_O_06A_F_rE-otp05RZpF5L_ooKK3nFS" alt="Gallery"></div>
+                
+                <div class="gallery-item"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEh5izrSy2HduQFThFhtsyi7Y0wpyir_ElrnH5Q76sW7g2W6O7uMTqKV1x0dxqSvh9IzNvO7Yux9wgQ0ODoXQKpNL8cDtrixOgilAzJqED__khZNKvYGNR8pp2zNzXJbzqKqeAGw2Vj8trjYLfNfc5NgTiJAcUZa_CqC37495Bn0EmZSBuwrnfwYSwTYPyoN" alt="Gallery"></div>
+                <div class="gallery-item"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEif1O_7Fn6Zh7W6ymJa2_k4R7LQ1VtLbbdoxgnMaSrHfeI5HCSLGglyUIlU_0cw7aJUYOqQCQeJM-8Mjj6lSBU_jz7lXGAtud9v6LjDTMwn19FavMtARmE5ZRUznbuGQNzyVi2rJSEEqrxe0zR1MzMdlObZ_KqXm_HzJeoYvgTTx-_NEXikONaQg3NKwiLX" alt="Gallery"></div>
+                <div class="gallery-item"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEi1-FAabcP92101deYtRedjmIyg9_KCRAa1vQRno_dcdjWEoBzmn2-B3JqxicLPLfZuyWkMU3yM0xqpKS1R7j29r7Gn786yLQdlM5EIkBdo-FEicEj-bLN5maeun6SbFZmOxMMePsSzXWPo-lCN0MpEcXSHiL-1Yl8iyCfHhoDojw-RhwSQcUnlkJyWE7W5" alt="Gallery"></div>
+            </div>
+        </section>
+
+        <!-- Wedding Gift -->
+        <section id="gift">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px; color: var(--primary);">Wedding Gift</h2>
+            <p style="color: #666; margin-bottom: 30px;">Bagi keluarga dan sahabat yang ingin memberikan tanda kasih, dapat mengirimkan melalui:</p>
+            
+            <div class="gift-container">
+                <!-- Dana & Shopeepay Rizki -->
+                <div class="bank-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg" height="30" alt="DANA" style="margin-bottom: 10px;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg" height="30" alt="ShopeePay" style="margin-bottom: 10px; margin-left: 15px;">
+                    <h4>A.n Rizki</h4>
+                    <p class="account-number" id="dana-rizki">081233858544</p>
+                    <button class="copy-btn" onclick="copyText('dana-rizki')">
+                        <i class="far fa-copy"></i> Salin Nomor
+                    </button>
+                </div>
+
+                <!-- Dana & Shopeepay Zikha -->
+                <div class="bank-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg" height="30" alt="DANA" style="margin-bottom: 10px;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg" height="30" alt="ShopeePay" style="margin-bottom: 10px; margin-left: 15px;">
+                    <h4>A.n Zikha</h4>
+                    <p class="account-number" id="dana-zikha">085726840116</p>
+                    <button class="copy-btn" onclick="copyText('dana-zikha')">
+                        <i class="far fa-copy"></i> Salin Nomor
+                    </button>
+                </div>
+
+                <!-- Seabank Rizki -->
+                <div class="bank-card">
+                    <h4 style="font-size: 1.5rem; font-weight: 800; color: #ff5722;">SeaBank</h4>
+                    <h4>A.n Rizki Aji Pratama</h4>
+                    <p class="account-number" id="seabank-rizki">901684034116</p>
+                    <button class="copy-btn" onclick="copyText('seabank-rizki')">
+                        <i class="far fa-copy"></i> Salin Rekening
+                    </button>
+                </div>
+
+                <!-- Seabank Zikha -->
+                <div class="bank-card">
+                    <h4 style="font-size: 1.5rem; font-weight: 800; color: #ff5722;">SeaBank</h4>
+                    <h4>A.n Zikha Alfin Nabila</h4>
+                    <p class="account-number" id="seabank-zikha">901181200071</p>
+                    <button class="copy-btn" onclick="copyText('seabank-zikha')">
+                        <i class="far fa-copy"></i> Salin Rekening
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section style="background-color: var(--primary); color: white;">
+            <p style="font-family: var(--font-heading); font-size: 3rem;">Terima Kasih</p>
+            <p style="margin-top: 10px;">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+            <h3 style="margin-top: 30px; font-size: 2rem;">Zikha & Rizki</h3>
+        </section>
+    </div>
+
+    <script>
+        // Get guest name from URL Parameter (?to=Nama+Tamu)
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestName = urlParams.get('to');
+        if (guestName) {
+            document.getElementById('guest-name').innerText = guestName.replace(/-/g, ' ');
+        }
+
+        // Open Invitation
+        function openInvitation() {
+            document.getElementById('cover').classList.add('opened');
+            setTimeout(() => {
+                document.getElementById('main-content').style.display = 'block';
+                document.getElementById('audio-btn').style.display = 'flex';
+                playAudio();
+            }, 800);
+        }
+
+        // Slideshow Background
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 4000);
+
+        // Audio Control
+        const audio = document.getElementById('bg-music');
+        const audioIcon = document.getElementById('audio-icon');
+        let isPlaying = false;
+
+        function playAudio() {
+            audio.play();
+            isPlaying = true;
+            audioIcon.classList.add('spin');
+        }
+
+        function toggleAudio() {
+            if (isPlaying) {
+                audio.pause();
+                audioIcon.classList.remove('spin');
+            } else {
+                audio.play();
+                audioIcon.classList.add('spin');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Copy Text Function
+        function copyText(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Nomor/Rekening berhasil disalin: ' + text);
+            });
+        }
+
+        // Gallery Fade-in Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
+"""
+
+with open('/mnt/data/Undangan_Zikha_Rizki.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("File Undangan_Zikha_Rizki.html berhasil dibuat.")
